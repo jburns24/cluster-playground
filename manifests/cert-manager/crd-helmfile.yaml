@@ -1,0 +1,27 @@
+repositories:
+- name: jetstack
+  url: quay.io/jetstack/charts
+  oci: true
+
+kubeVersion: v1.34
+
+releases:
+- name: cert-manager-crds
+  chart: jetstack/cert-manager
+  version: v1.16.2
+  namespace: cert-manager
+  createNamespace: true
+  set:
+  - name: crds.enabled
+    value: true
+  - name: crds.keep
+    value: true
+  # Only install CRDs, skip the application components
+  - name: replicaCount
+    value: 0
+  - name: webhook.replicaCount
+    value: 0
+  - name: cainjector.replicaCount
+    value: 0
+  - name: startupapicheck.enabled
+    value: false
